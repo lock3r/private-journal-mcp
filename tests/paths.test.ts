@@ -19,9 +19,9 @@ describe('Path resolution utilities', () => {
     // Mock a reasonable current working directory
     const mockCwd = '/Users/test/projects/my-app';
     jest.spyOn(process, 'cwd').mockReturnValue(mockCwd);
-    
+
     const result = resolveJournalPath('.private-journal', true);
-    expect(result).toBe(path.join(mockCwd, '.private-journal'));
+    expect(result).toBe('/Users/test/projects/my-app/.private-journal');
   });
 
   test('resolveJournalPath skips system directories', () => {
@@ -47,9 +47,9 @@ describe('Path resolution utilities', () => {
   test('resolveJournalPath uses USERPROFILE on Windows', () => {
     delete process.env.HOME;
     process.env.USERPROFILE = 'C:\\Users\\test';
-    
+
     const result = resolveJournalPath('.private-journal', false);
-    expect(result).toBe(path.join('C:\\Users\\test', '.private-journal'));
+    expect(result).toBe('C:/Users/test/.private-journal');
   });
 
   test('resolveJournalPath falls back to temp directory', () => {
@@ -75,9 +75,9 @@ describe('Path resolution utilities', () => {
   test('resolveProjectJournalPath includes current directory', () => {
     const mockCwd = '/Users/test/projects/my-app';
     jest.spyOn(process, 'cwd').mockReturnValue(mockCwd);
-    
+
     const result = resolveProjectJournalPath();
-    expect(result).toBe(path.join(mockCwd, '.private-journal'));
+    expect(result).toBe('/Users/test/projects/my-app/.private-journal');
   });
 
   test('both user and project paths are consistent when no project context', () => {

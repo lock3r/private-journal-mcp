@@ -6,3 +6,9 @@ coverage/
 .DS_Store
 .vscode/
 .idea/
+
+.claude
+.claude_notes
+.claude_knowledge
+.private-journal/
+CLAUDE.md

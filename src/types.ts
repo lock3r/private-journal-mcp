@@ -16,9 +16,9 @@ export interface ProcessFeelingsRequest {
 }
 
 export interface ProcessThoughtsRequest {
-  feelings?: string;
   project_notes?: string;
   user_context?: string;
   technical_insights?: string;
   world_knowledge?: string;
+  wip_stuff?: string;
 }

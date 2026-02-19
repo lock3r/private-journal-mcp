@@ -4,10 +4,19 @@
 import * as path from 'path';
 
 /**
+ * Normalizes a path to use forward slashes (works on all platforms including WSL)
+ * @param pathStr - path string to normalize
+ * @returns path with forward slashes
+ */
+function normalizeToForwardSlashes(pathStr: string): string {
+  return pathStr.replace(/\\/g, '/');
+}
+
+/**
  * Resolves the best available directory for journal storage
  * @param subdirectory - subdirectory name (e.g., '.private-journal')
  * @param includeCurrentDirectory - whether to consider current working directory
- * @returns resolved path to journal directory
+ * @returns resolved path to journal directory (always uses forward slashes for cross-platform compatibility)
  */
 export function resolveJournalPath(subdirectory: string = '.private-journal', includeCurrentDirectory: boolean = true): string {
   const possiblePaths = [];
@@ -18,7 +27,7 @@ export function resolveJournalPath(subdirectory: string = '.private-journal', in
       const cwd = process.cwd();
       // Don't use root directories or other system directories
       if (cwd !== '/' && cwd !== 'C:\\' && cwd !== '/System' && cwd !== '/usr') {
-        possiblePaths.push(path.join(cwd, subdirectory));
+        possiblePaths.push(normalizeToForwardSlashes(path.join(cwd, subdirectory)));
       }
     } catch {
       // Ignore errors getting cwd
@@ -27,24 +36,24 @@ export function resolveJournalPath(subdirectory: string = '.private-journal', in
 
   // Try home directories (cross-platform)
   if (process.env.HOME) {
-    possiblePaths.push(path.join(process.env.HOME, subdirectory));
+    possiblePaths.push(normalizeToForwardSlashes(path.join(process.env.HOME, subdirectory)));
   }
   if (process.env.USERPROFILE) {
-    possiblePaths.push(path.join(process.env.USERPROFILE, subdirectory));
+    possiblePaths.push(normalizeToForwardSlashes(path.join(process.env.USERPROFILE, subdirectory)));
   }
 
   // Try temp directories as last resort
-  possiblePaths.push(path.join('/tmp', subdirectory));
+  possiblePaths.push(normalizeToForwardSlashes(path.join('/tmp', subdirectory)));
   if (process.env.TEMP) {
-    possiblePaths.push(path.join(process.env.TEMP, subdirectory));
+    possiblePaths.push(normalizeToForwardSlashes(path.join(process.env.TEMP, subdirectory)));
   }
   if (process.env.TMP) {
-    possiblePaths.push(path.join(process.env.TMP, subdirectory));
+    possiblePaths.push(normalizeToForwardSlashes(path.join(process.env.TMP, subdirectory)));
   }
 
   // Filter out null/undefined and return first valid path
   const validPaths = possiblePaths.filter(Boolean);
-  return validPaths[0] || path.join('/tmp', subdirectory);
+  return validPaths[0] || normalizeToForwardSlashes(path.join('/tmp', subdirectory));
 }
 
 /**

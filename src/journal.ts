@@ -37,33 +37,16 @@ export class JournalManager {
   }
 
   async writeThoughts(thoughts: {
-    feelings?: string;
     project_notes?: string;
     user_context?: string;
     technical_insights?: string;
     world_knowledge?: string;
+    wip_stuff?: string;
   }): Promise<void> {
     const timestamp = new Date();
-    
-    // Split thoughts into project-local and user-global
-    const projectThoughts = { project_notes: thoughts.project_notes };
-    const userThoughts = {
-      feelings: thoughts.feelings,
-      user_context: thoughts.user_context,
-      technical_insights: thoughts.technical_insights,
-      world_knowledge: thoughts.world_knowledge
-    };
-    
-    // Write project notes to project directory
-    if (projectThoughts.project_notes) {
-      await this.writeThoughtsToLocation(projectThoughts, timestamp, this.projectJournalPath);
-    }
-    
-    // Write user thoughts to user directory
-    const hasUserContent = Object.values(userThoughts).some(value => value !== undefined);
-    if (hasUserContent) {
-      await this.writeThoughtsToLocation(userThoughts, timestamp, this.userJournalPath);
-    }
+
+    // Write everything to project directory
+    await this.writeThoughtsToLocation(thoughts, timestamp, this.projectJournalPath);
   }
 
   private formatDate(date: Date): string {
@@ -106,11 +89,11 @@ ${content}
 
   private async writeThoughtsToLocation(
     thoughts: {
-      feelings?: string;
       project_notes?: string;
       user_context?: string;
       technical_insights?: string;
       world_knowledge?: string;
+      wip_stuff?: string;
     },
     timestamp: Date,
     basePath: string
@@ -132,44 +115,44 @@ ${content}
   }
 
   private formatThoughts(thoughts: {
-    feelings?: string;
     project_notes?: string;
     user_context?: string;
     technical_insights?: string;
     world_knowledge?: string;
+    wip_stuff?: string;
   }, timestamp: Date): string {
-    const timeDisplay = timestamp.toLocaleTimeString('en-US', { 
-      hour12: true, 
-      hour: 'numeric', 
-      minute: '2-digit', 
-      second: '2-digit' 
+    const timeDisplay = timestamp.toLocaleTimeString('en-US', {
+      hour12: true,
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit'
     });
-    const dateDisplay = timestamp.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
+    const dateDisplay = timestamp.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
     });
 
     const sections = [];
-    
-    if (thoughts.feelings) {
-      sections.push(`## Feelings\n\n${thoughts.feelings}`);
-    }
-    
+
     if (thoughts.project_notes) {
       sections.push(`## Project Notes\n\n${thoughts.project_notes}`);
     }
-    
+
     if (thoughts.user_context) {
       sections.push(`## User Context\n\n${thoughts.user_context}`);
     }
-    
+
     if (thoughts.technical_insights) {
       sections.push(`## Technical Insights\n\n${thoughts.technical_insights}`);
     }
-    
+
     if (thoughts.world_knowledge) {
       sections.push(`## World Knowledge\n\n${thoughts.world_knowledge}`);
+    }
+
+    if (thoughts.wip_stuff) {
+      sections.push(`## WIP Stuff\n\n${thoughts.wip_stuff}`);
     }
 
     return `---

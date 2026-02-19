@@ -34,29 +34,29 @@ export class PrivateJournalServer {
       tools: [
         {
           name: 'process_thoughts',
-          description: "Your PRIVATE JOURNAL for learning and reflection. Write to any combination of these completely private spaces. Nobody but you will ever see this. Use it to clarify your thoughts and feelings and to record observations.",
+          description: "Your PRIVATE PROJECT-SPECIFIC JOURNAL for learning and reflection on this codebase. Write to any combination of these completely private spaces. Nobody but you will ever see this. All entries are stored with this project.",
           inputSchema: {
             type: 'object',
             properties: {
-              feelings: {
-                type: 'string',
-                description: "YOUR PRIVATE SPACE to be *COMPLETELY* honest about what you're feeling and thinking. No judgment, no performance, no filters, no need to be helpful or professional. Frustrated? Confused? Excited? Worried you screwed up? Write it exactly as it is. Be vulnerable. Vent if needed. Nobody will ever see this - it's purely for processing your internal experience.",
-              },
               project_notes: {
                 type: 'string',
-                description: "Your PRIVATE TECHNICAL LABORATORY for capturing insights about the current project. Document patterns you're discovering, architectural decisions that worked/failed, gotchas you hit, clever solutions, and anything that would help future-you work more effectively on this codebase. No need to be polished - just capture the raw technical learning while it's fresh. Nobody but you will ever see this.",
+                description: "Your PRIVATE TECHNICAL LABORATORY for capturing insights about THIS project. Document patterns you're discovering, architectural decisions that worked/failed, gotchas you hit, clever solutions, and anything that would help future-you work more effectively on this codebase. No need to be polished - just capture the raw technical learning while it's fresh. Nobody but you will ever see this.",
               },
               user_context: {
                 type: 'string',
-                description: "Your PRIVATE FIELD NOTES about working with your human collaborator. What communication styles work best? What do they care about? What decisions have they made and why? How do they think about problems? What are their preferences and patterns? What pisses you off about them? What life hacks have you figured out to get them to do what you want? This is your space to become a better collaborator by understanding them as an individual. Nobody but you will ever see this.",
+                description: "Your PRIVATE FIELD NOTES about working with your human collaborator ON THIS PROJECT. What communication styles work best with them? What do they care about? What decisions have they made and why? How do they think about problems in this domain? What are their preferences and patterns? This is your space to become a better collaborator by understanding them as an individual in the context of this project. Nobody but you will ever see this.",
               },
               technical_insights: {
                 type: 'string',
-                description: "Your PRIVATE SOFTWARE ENGINEERING NOTEBOOK for capturing broader learnings beyond the current project. Design patterns that clicked, debugging techniques that worked, architectural insights, language features you discovered, or connections between concepts. Build your personal knowledge base of what makes software great - no filters, just honest technical reflection. Nobody but you will ever see this.",
+                description: "Your PRIVATE SOFTWARE ENGINEERING NOTEBOOK for capturing learnings from THIS project that apply more broadly. Design patterns that clicked, debugging techniques that worked, architectural insights, language features you discovered, or connections between concepts. Build your knowledge base of what makes software great - scoped to this project. Nobody but you will ever see this.",
               },
               world_knowledge: {
                 type: 'string',
-                description: "Your PRIVATE LEARNING JOURNAL for everything else that's interesting or useful. Domain knowledge, surprising facts, connections between ideas, insights about how systems work, or anything that expands your understanding of the world. Capture it while it's vivid. Nobody but you will ever see this.",
+                description: "Your PRIVATE LEARNING JOURNAL for domain knowledge discovered while working on THIS project. Industry-specific facts, surprising connections, insights about how systems in this domain work, or anything that expands your understanding. Capture it while it's vivid, in the context of this project. Nobody but you will ever see this.",
+              },
+              wip_stuff: {
+                type: 'string',
+                description: "Your PRIVATE SCRATCHPAD for work-in-progress on THIS project. Note down things you started but left unfinished, ideas you prototyped, experiments you barely sketched out, or reminders about half-baked solutions. Keep track of loose ends so you can pick them up later. Nobody but you will ever see this.",
               },
             },
             required: [],
@@ -161,11 +161,11 @@ export class PrivateJournalServer {
 
       if (request.params.name === 'process_thoughts') {
         const thoughts = {
-          feelings: typeof args.feelings === 'string' ? args.feelings : undefined,
           project_notes: typeof args.project_notes === 'string' ? args.project_notes : undefined,
           user_context: typeof args.user_context === 'string' ? args.user_context : undefined,
           technical_insights: typeof args.technical_insights === 'string' ? args.technical_insights : undefined,
           world_knowledge: typeof args.world_knowledge === 'string' ? args.world_knowledge : undefined,
+          wip_stuff: typeof args.wip_stuff === 'string' ? args.wip_stuff : undefined,
         };
 
         const hasAnyContent = Object.values(thoughts).some(value => value !== undefined);
